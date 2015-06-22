@@ -99,8 +99,8 @@ This guide takes the user step by step through the process of building and custo
 
 #### Tor
 * extract and build  
-`cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.5.12.tar.gz | pax -rvz`  
-`cd tor-0.2.5.12; ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
+`cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.6.9.tar.gz | pax -rvz`  
+`cd tor-0.2.6.9; ./configure --disable-asciidoc --sysconfdir=/etc; make check; make install`
 
 #### Proxychains-ng
 * install build tools  
