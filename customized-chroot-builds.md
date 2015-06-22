@@ -121,7 +121,7 @@ This guide takes the user step by step through the process of building and custo
 `cd ~/flashrd; sudo ./flashrd ~/chrbsd`
  
 * customize the flashrd image with things like com0 port, dns server, hostname, etc  
-`sudo cfgflashrd -i flashimg.i386-date -c 38400 -o onetime.tgz -t US/Pacific \`  
+`sudo cfgflashrd -i flashimg.i386-<date> -c 38400 -o onetime.tgz -t US/Pacific \`  
 `-dns 213.73.91.35 -ntp us.pool.ntp.org -hostname flashrd.local ~/chrbsd/`
 
 #### New installations: writing the image direct to a CF card
@@ -137,8 +137,8 @@ This guide takes the user step by step through the process of building and custo
 * write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system! Use `dmesg | grep sd` to find the correct device  
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
-#### Upgrade installations: extracting bsd | openbsd.vnd | var.tar and copying to /flash dir
-* extract bsd | openbsd.vnd | var.tar files from the flashrd image and move them to 'imgfiles' dir  
+#### Upgrade installations: extracting bsd, openbsd.vnd, var.tar, and copying to /flash dir
+* extract bsd, openbsd.vnd, and var.tar files from the flashrd image and move them to 'imgfiles' dir  
 `sudo vnconfig vnd0 ~/flashrd/flashimg.i386-<date>`  
 `sudo mount /dev/vnd0a /mnt; cp /mnt/bsd /mnt/openbsd.vnd /mnt/var.tar ~/imgfiles`  
 `sudo umount /mnt; sudo vnconfig -u vnd0`
