@@ -76,8 +76,10 @@ This guide takes the user step by step through the process of building and custo
 `sha256 -C SHA256 libressl-2.2.0.tar.gz`
 * Extract and build the software  
 `pax -rvzf libressl-2.2.0; cd libressl-2.2.0; ./configure; make check; make install`
-* remove old binary and source files; create symlink for new binary  
-`rm -rf /usr/local/src/* /usr/sbin/openssl; ln -s /usr/local/bin/openssl /usr/bin/openssl`
+* remove source files and rename older openssl binary  
+`rm -rf /usr/local/src/*; mv /usr/sbin/openssl /usr/sbin/openssl2.1`
+* create symlink for new binary  
+`ln -s /usr/local/bin/openssl /usr/bin/openssl`
 
 #### OpenVPN
 * create tun adapter  
