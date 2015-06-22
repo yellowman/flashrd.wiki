@@ -127,14 +127,14 @@ This guide takes the user step by step through the process of building and custo
 #### New installations: writing the image direct to a CF card
 * insert a flash storage card and then run the following command to determine the media sector size  
 `dmesg|grep sectors`
-* Note number of sectors for flash device and use that value in this command  
-`cd ~/flashrd;sudo growimg -l <flash-device-sectors> flashimg.i386-<date>`
+* Note number of sectors for the flash device and use that value in this command  
+`cd ~/flashrd; sudo growimg -l <flash-device-sectors> flashimg.i386-<date>`
 * You'll see some output like this:  
 `Grow completed.`
 `New 1923MB image is located at /tmp/growimg.cAelkm`
 * Optionally copy or move the re-sized image file out of /tmp for longer term storage and safekeeping  
 `sudo mv /tmp/growimg.cAelkm ~/openbsd-5.7-flashrd-2GB.img`
-* write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system. Use `dmesg | grep sd` to find the correct device  
+* write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system! Use `dmesg | grep sd` to find the correct device  
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
 #### Upgrade installations: extracting bsd | openbsd.vnd | var.tar and copying to /flash dir
