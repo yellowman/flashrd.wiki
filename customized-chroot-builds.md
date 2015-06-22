@@ -90,12 +90,12 @@ This guide takes the user step by step through the process of building and custo
 
 #### OpenSMTPD
 * download source and SHA256 checksum  
-`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.tar.gz`  
-`ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.5.sum`  
+`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.6.tar.gz`  
+`ftp https://www.opensmtpd.org/archives/opensmtpd-5.4.6.sum`  
 * Verify sha256 checksum  
-`sha256 -C opensmtpd-5.4.5.sum opensmtpd-5.4.5.tar.gz`  
+`sha256 -C opensmtpd-5.4.6.sum opensmtpd-5.4.6.tar.gz`  
 * build  
-`pax -rvzf opensmtpd-5.4.5.tar.gz; cd opensmtpd-5.4.5/smtpd; make; make install`  
+`pax -rvzf opensmtpd-5.4.6.tar.gz; cd opensmtpd-5.4.6/smtpd; make; make install`  
 
 #### Tor
 * extract and build  
