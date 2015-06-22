@@ -64,6 +64,21 @@ This guide takes the user step by step through the process of building and custo
 * Create a working 'src' directory and change into it  
 `mkdir /usr/local/src; cd /usr/local/src`
 
+#### LibreSSL
+* set variables for the download mirror and filenames  
+`export mirror=http://mirrors.sonic.net/openbsd/LibreSSL files='libressl-2.2.0.tar.gz SHA256 SHA256.sig libressl.pub'`
+* run for loop to download files  
+`for i in $files; do ftp $mirror/$i; done`
+
+* verify SHA256 checklist signature  
+`signify -V -p libressl.pub -m SHA256`
+* verify the checksum for tarball  
+`sha256 -C SHA256 libressl-2.2.0.tar.gz`
+* Extract and build the software  
+`pax -rvzf libressl-2.2.0; cd libressl-2.2.0; ./configure; make check; make install`
+* remove old binary and source files; create symlink for new binary  
+`rm -rf /usr/local/src/* /usr/sbin/openssl; ln -s /usr/local/bin/openssl /usr/bin/openssl`
+
 #### OpenVPN
 * create tun adapter  
 `touch /etc/hostname.tun0`
