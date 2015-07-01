@@ -95,7 +95,7 @@ This guide takes the user step by step through the process of building and custo
 `ftp -o /etc/signify/opensmtpd.pub https://www.opensmtpd.org/archives/opensmtpd.pub`  
 * Verify opensmtpd.pub key string matches twitter post https://twitter.com/OpenSMTPD/status/613257722574839808  
 * Verify and extract checksum from opensmtpd-5.7.1.sum.sig file. This will create a new 'opensmtpd-5.7.1.sum.sig' file without the .sig extension  
-`signify -V -e -p /etc/signify/opensmtpd.pub opensmtpd-5.7.1.sum.sig`  
+`signify -V -e -p /etc/signify/opensmtpd.pub -m opensmtpd-5.7.1.sum.sig`  
 * Use that file to verify sha256 checksum of the opensmtpd-5.7.1.tar.gz tarball  
 `sha256 -C opensmtpd-5.7.1.sum opensmtpd-5.7.1.tar.gz`  
 * build  
