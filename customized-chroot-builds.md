@@ -89,13 +89,17 @@ This guide takes the user step by step through the process of building and custo
 `cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`
 
 #### OpenSMTPD
-* download source and SHA256 checksum  
-`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.1-rc1.tar.gz`  
-`ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.1-rc1.sum`  
-* Verify sha256 checksum  
-`sha256 -C opensmtpd-5.7.1-rc1.sum opensmtpd-5.7.1-rc1.tar.gz`  
+* download source tarball, SHA256 checksum, and opensmtpd.pub signify key  
+`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.1.tar.gz`  
+`ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.1.sum.sig`  
+`ftp -o /etc/signify/opensmtpd.pub https://www.opensmtpd.org/archives/opensmtpd.pub`  
+* Verify opensmtpd.pub key string matches twitter post https://twitter.com/OpenSMTPD/status/613257722574839808  
+* Verify and extract checksum from opensmtpd-5.7.1.sum.sig file. This will create a new 'opensmtpd-5.7.1.sum.sig' file without the .sig extension  
+`signify -V -e -p /etc/signify/opensmtpd.pub opensmtpd-5.7.1.sum.sig`  
+* Use that file to verify sha256 checksum of the opensmtpd-5.7.1.tar.gz tarball  
+`sha256 -C opensmtpd-5.7.1.sum opensmtpd-5.7.1.tar.gz`  
 * build  
-`pax -rvzf opensmtpd-5.7.1-rc1.tar.gz; cd opensmtpd-5.7.1-rc1/smtpd; make; make install`  
+`pax -rvzf opensmtpd-5.7.1.tar.gz; cd opensmtpd-5.7.1/smtpd; make; make install`  
 
 #### Tor
 * extract and build  
