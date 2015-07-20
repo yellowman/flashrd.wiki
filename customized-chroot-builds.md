@@ -70,6 +70,7 @@ This guide takes the user step by step through the process of building and custo
 * run for loop to download files  
 `for i in $files; do ftp $mirror/$i; done`
 
+* verify libressl.pub key string matches the one published on github https://github.com/libressl-portable/portable/blob/master/libressl.pub  
 * verify SHA256 checklist signature  
 `signify -V -p libressl.pub -m SHA256`
 * verify the checksum for tarball  
