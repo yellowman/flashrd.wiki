@@ -98,7 +98,7 @@ This guide takes the user step by step through the process of building and custo
 `signify -V -e -p /etc/signify/opensmtpd.pub -m opensmtpd-5.7.1.sum.sig`  
 * Use that file to verify sha256 checksum of the opensmtpd-5.7.1.tar.gz tarball  
 `sha256 -C opensmtpd-5.7.1.sum opensmtpd-5.7.1.tar.gz`  
-* build  
+* extract and build  
 `pax -rvzf opensmtpd-5.7.1.tar.gz; cd opensmtpd-5.7.1/smtpd; make; make install`  
 
 #### Tor
