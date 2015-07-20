@@ -78,7 +78,7 @@ This guide takes the user step by step through the process of building and custo
 * Extract and build the software  
 `pax -rvzf libressl-2.2.1.tar.gz; cd libressl-2.2.1; ./configure; make check; make install`
 * remove source files and rename older openssl binary  
-`rm -rf /usr/local/src/*; mv /usr/sbin/openssl /usr/sbin/openssl2.1`
+`rm -rf /usr/local/src/*; mv /usr/bin/openssl /usr/bin/openssl2.1`
 * create symlink for new binary  
 `ln -sf /usr/local/bin/openssl /usr/bin/openssl`
 
