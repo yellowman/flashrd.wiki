@@ -66,7 +66,7 @@ This guide takes the user step by step through the process of building and custo
 
 #### LibreSSL
 * set variables for the download mirror and filenames  
-`export mirror=http://mirrors.sonic.net/openbsd/LibreSSL files='libressl-2.2.1.tar.gz SHA256 SHA256.sig libressl.pub'`
+`export mirror=http://mirrors.sonic.net/openbsd/LibreSSL files='libressl-2.2.2.tar.gz SHA256 SHA256.sig libressl.pub'`
 * run for loop to download files  
 `for i in $files; do ftp $mirror/$i; done`
 
@@ -74,9 +74,9 @@ This guide takes the user step by step through the process of building and custo
 * verify SHA256 checklist signature  
 `signify -V -p libressl.pub -m SHA256`
 * verify the checksum for tarball  
-`sha256 -C SHA256 libressl-2.2.1.tar.gz`
+`sha256 -C SHA256 libressl-2.2.2.tar.gz`
 * Extract and build the software  
-`pax -rvzf libressl-2.2.1.tar.gz; cd libressl-2.2.1; ./configure; make check; make install`
+`pax -rvzf libressl-2.2.2.tar.gz; cd libressl-2.2.2; ./configure; make check; make install`
 * remove source files and rename older openssl binary  
 `rm -rf /usr/local/src/*; mv /usr/bin/openssl /usr/bin/openssl2.1`
 * create symlink for new binary  
