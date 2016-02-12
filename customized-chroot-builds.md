@@ -1,5 +1,8 @@
 This guide takes the user step by step through the process of building and customizing an OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
 
+### Why would I want to do this?
+So you can build and roll your own custom software and system updates, such as OpenVPN, LibreSSL, OpenSMTPD, into a flash-rd image for deployment
+
 ## Create and update the base chroot system
 
 * install a current release of OpenBSD if you don't already have access to one. The build system must match the architecture of the target system, i.e. use an OpenBSD i386 build system if the target platform is i386.
