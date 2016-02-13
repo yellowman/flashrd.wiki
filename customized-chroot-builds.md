@@ -29,7 +29,7 @@ It can be hard or impossible to compile and build custom software on resource co
 `ftp -o - http://mirrors.sonic.net/openbsd/5.6/i386/etc56.tgz | sudo pax -rvz -p e; sudo rm ~/chrbsd/etc/mail/*`  
 
 * Now set some variables with the download URL and filenames to make life easier  
-`export MIR=http://mirrors.sonic.net/openbsd/5.8/i386 SETS='base57.tgz man57.tgz comp57.tgz xbase57.tgz' SIG='SHA256 SHA256.sig'`  
+`export MIR=http://mirrors.sonic.net/openbsd/5.8/i386 SETS='base58.tgz man58.tgz comp58.tgz xbase58.tgz' SIG='SHA256 SHA256.sig'`  
 * Use these variables in a 'for loop' to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done; for i in $SIG; do ftp $MIR/$i; done`  
 
