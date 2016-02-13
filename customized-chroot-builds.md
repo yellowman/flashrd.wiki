@@ -1,7 +1,7 @@
 This guide takes the user step by step through the process of building and customizing an OpenBSD installation inside of a chroot, and then building a flash-rd image from it.
 
 ### Why would I want to do this?
-So you can build and roll your own custom software and system updates, such as OpenVPN, LibreSSL, OpenSMTPD, into a flash-rd image for deployment
+It can be hard or impossible to compile and build custom software on resource constrained embedded systems. This method allows you to do all the heavy lifting on a more powerful system, after which you can deploy an image with all the system and userland software updates already integrated.
 
 ## Create and update the base chroot system
 
