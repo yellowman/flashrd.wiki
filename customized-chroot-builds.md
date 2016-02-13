@@ -19,7 +19,7 @@ It can be hard or impossible to compile and build custom software on resource co
 * Install git and clone the flashrd software    
 `cd ~; sudo pkg_add git; git clone https://github.com/yellowman/flashrd.git`  
 *  install the OpenBSD system sources. (This takes a while, so pick the fastest mirror available and find something else to do while it runs)  
-`cd /usr; sudo cvs -d anoncvs@anoncvs1.usa.openbsd.org:/cvs -q get -rOPENBSD_5_7 src`
+`cd /usr; sudo cvs -d anoncvs@anoncvs1.usa.openbsd.org:/cvs -q get -rOPENBSD_5_8 src`
  
 * create two folders; one for the OpenBSD chroot system and one for the extracted flashrd image files, then change into the 'chrbsd' dir before downloading install sets  
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
@@ -29,12 +29,12 @@ It can be hard or impossible to compile and build custom software on resource co
 `ftp -o - http://mirrors.sonic.net/openbsd/5.6/i386/etc56.tgz | sudo pax -rvz -p e; sudo rm ~/chrbsd/etc/mail/*`  
 
 * Now set some variables with the download URL and filenames to make life easier  
-`export MIR=http://mirrors.sonic.net/openbsd/5.7/i386 SETS='base57.tgz man57.tgz comp57.tgz xbase57.tgz' SIG='SHA256 SHA256.sig'`  
+`export MIR=http://mirrors.sonic.net/openbsd/5.8/i386 SETS='base57.tgz man57.tgz comp57.tgz xbase57.tgz' SIG='SHA256 SHA256.sig'`  
 * Use these variables in a 'for loop' to automate the download process  
 `for i in $SETS; do ftp $MIR/$i; done; for i in $SIG; do ftp $MIR/$i; done`  
 
 * Check file integrity of downloaded install sets by first verifying the SHA256 checklist signature  
-`signify -V -p /etc/signify/openbsd-57-base.pub -m SHA256`
+`signify -V -p /etc/signify/openbsd-58-base.pub -m SHA256`
 
 * Then verify the SHA256 checksum for each install set tarball  
 `sha256 -C SHA256 $SETS`
@@ -69,7 +69,7 @@ It can be hard or impossible to compile and build custom software on resource co
 
 #### LibreSSL
 * set variables for the download mirror and filenames  
-`export mirror=http://mirrors.sonic.net/openbsd/LibreSSL files='libressl-2.3.0.tar.gz SHA256 SHA256.sig libressl.pub'`
+`export mirror=http://mirrors.sonic.net/openbsd/LibreSSL files='libressl-2.3.2.tar.gz SHA256 SHA256.sig libressl.pub'`
 * run for loop to download files  
 `for i in $files; do ftp $mirror/$i; done`
 
@@ -77,9 +77,9 @@ It can be hard or impossible to compile and build custom software on resource co
 * verify SHA256 checklist signature  
 `signify -V -p libressl.pub -m SHA256`
 * verify the checksum for tarball  
-`sha256 -C SHA256 libressl-2.3.0.tar.gz`
+`sha256 -C SHA256 libressl-2.3.2.tar.gz`
 * Extract and build the software  
-`pax -rvzf libressl-2.3.0.tar.gz; cd libressl-2.3.0; ./configure; make check; make install`
+`pax -rvzf libressl-2.3.2.tar.gz; cd libressl-2.3.2; ./configure; make check; make install`
 * remove source files and rename older openssl binary  
 `rm -rf /usr/local/src/*; mv /usr/bin/openssl /usr/bin/openssl2.1`
 * create symlink for new binary  
@@ -89,8 +89,8 @@ It can be hard or impossible to compile and build custom software on resource co
 * create tun adapter  
 `touch /etc/hostname.tun0`
 * install dependency, download source and build with flags to pickup lzo2 library
-`pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.6.tar.gz | pax -rvz`  
-`cd openvpn-2.3.6; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`
+`pkg_add -iv lzo2; ftp -o - https://swupdate.openvpn.org/community/releases/openvpn-2.3.10.tar.gz | pax -rvz`  
+`cd openvpn-2.3.10; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" ./configure --sysconfdir=/etc; make; make install`
 
 #### OpenSMTPD
 * download source tarball, SHA256 checksum, and opensmtpd.pub signify key  
@@ -107,8 +107,8 @@ It can be hard or impossible to compile and build custom software on resource co
 
 #### Tor
 * extract and build  
-`cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.6.10.tar.gz | pax -rvz`  
-`cd tor-0.2.6.10; ./configure --sysconfdir=/etc --with-openssl-dir=/usr/local --disable-gcc-hardening --disable-asciidoc; make check; make install`
+`cd /usr/local/src; ftp -o - https://www.torproject.org/dist/tor-0.2.7.6.tar.gz | pax -rvz`  
+`cd tor-0.2.7.6; ./configure --sysconfdir=/etc --with-openssl-dir=/usr/local --disable-gcc-hardening --disable-asciidoc; make check; make install`
 
 #### Proxychains-ng
 * install build tools  
@@ -141,7 +141,7 @@ It can be hard or impossible to compile and build custom software on resource co
 `Grow completed.`
 `New 1923MB image is located at /tmp/growimg.cAelkm`
 * Optionally copy or move the re-sized image file out of /tmp for longer term storage and safekeeping  
-`sudo mv /tmp/growimg.cAelkm ~/openbsd-5.7-flashrd-2GB.img`
+`sudo mv /tmp/growimg.cAelkm ~/openbsd-5.8-flashrd-2GB.img`
 * write the re-sized image directly to the flash device. `/dev/rsd3c` might not be the correct device on your system! Use `dmesg | grep sd` to find the correct device  
 `sudo dd if=/tmp/growimg.cAelkm of=/dev/rsd3c bs=1M`
 
