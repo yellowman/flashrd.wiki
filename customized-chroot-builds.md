@@ -80,7 +80,7 @@ It can be hard or impossible to compile and build custom software on resource co
 * Extract and build the software  
 `pax -rvzf libressl-2.3.2.tar.gz; cd libressl-2.3.2; ./configure; make check; make install`
 * remove source files and rename older openssl binary  
-`rm -rf /usr/local/src/*; mv /usr/bin/openssl /usr/bin/openssl2.1`
+`rm -rf /usr/local/src/*; mv /usr/bin/openssl /usr/bin/openssl2.2.2`
 * create symlink for new binary  
 `ln -sf /usr/local/bin/openssl /usr/bin/openssl`
 
