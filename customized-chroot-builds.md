@@ -57,8 +57,9 @@ It can be hard or impossible to compile and build custom software on resource co
 * remove the openup binpatch files from /var to conserve space  
 `rm -rf /var/db/binpatch/*`
 
-* install desired software from packages  
-`pkg_add dnstop drill pftop toprump rsync iperf dnscrypt-proxy ` # add or remove packages to this command as needed
+* install desired software from packages (add or remove packages to this command as needed)  
+`pkg_add dnstop drill pftop toprump rsync iperf dnscrypt-proxy `
+
 * Manually add any users and groups needed to run services. dnscrypt-proxy example:  
 `groupadd -g 688 _dnscrypt-proxy`  
 `useradd -c 'dnscrypt-proxy user' -d /var/empty -g 688 -s /sbin/nologin -u 688 _dnscrypt-proxy `  
