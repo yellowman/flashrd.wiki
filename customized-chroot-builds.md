@@ -104,7 +104,7 @@ It can be hard or impossible to compile and build custom software on resource co
 * Use that file to verify sha256 checksum of the opensmtpd-5.7.3p2.tar.gz tarball  
 `sha256 -C opensmtpd-5.7.3p2.sum opensmtpd-5.7.3p2.tar.gz`  
 * extract and build  
-`pax -rvzf opensmtpd-5.7.3.tarp2.gz; cd opensmtpd-5.7.3p2/smtpd; make; make install`  
+`pax -rvzf opensmtpd-5.7.3p2.tar.gz; cd opensmtpd-5.7.3p2/smtpd; env CFLAGS="-I/usr/local/include" LDFLAGS="-L/usr/local/lib" make; make install`  
 
 #### Tor
 * extract and build  
