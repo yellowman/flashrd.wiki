@@ -25,7 +25,8 @@ It can be hard or impossible to compile and build custom software on resource co
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
-* Note: With the 5.7 release, the etcXX.tgz install set file was done away and the corresponding files were moved into baseXX.tgz and xbaseXX.tgz. Nonetheless, after extracting base and xbase, you'll find that there are roughly two dozen files missing (such as 'passwd' and 'group') from /etc. I assume these now get created by the OpenBSD installer.  Simply copy them from the /etc/ dir of the host system into ~/chrbsd/etc/ for now.  
+* etcXX.tgz is now in usr/share/sysmerge/etc.tgz of the unpacked baseXX.tgz. Same for xetc.tgz. Unpack these files like so:
+`cd ~/chrbsd; pax -rvzf ~/chrbsd/usr/share/sysmerge/etc.tgz -p e`
 
 * Now set some variables with the download URL and filenames to make life easier  
 `export MIR=http://mirrors.sonic.net/openbsd/5.8/i386 SETS='base58.tgz man58.tgz comp58.tgz xbase58.tgz' SIG='SHA256 SHA256.sig'`  
