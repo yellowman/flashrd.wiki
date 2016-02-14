@@ -25,9 +25,6 @@ It can be hard or impossible to compile and build custom software on resource co
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
-* etcXX.tgz is now in usr/share/sysmerge/etc.tgz of the unpacked baseXX.tgz. Same for xetc.tgz. Unpack these files like so:  
-`cd ~/chrbsd; pax -rvzf ~/chrbsd/usr/share/sysmerge/etc.tgz -p e`
-
 * Now set some variables with the download URL and filenames to make life easier  
 `export MIR=http://mirrors.sonic.net/openbsd/5.8/i386 SETS='base58.tgz man58.tgz comp58.tgz xbase58.tgz' SIG='SHA256 SHA256.sig'`  
 * Use these variables in a 'for loop' to automate the download process  
@@ -41,6 +38,9 @@ It can be hard or impossible to compile and build custom software on resource co
 
 * extract set tarballs preserving permissions and attributes, then remove tarballs and signature files  
 `for i in $SETS; do sudo pax -rvzf $i -p e; done; rm *.tgz SHA256*`
+
+* Unpack remaining etc.tgz files from /usr/share/sysmerge/ like so:  
+`cd ~/chrbsd; pax -rvzf ~/chrbsd/usr/share/sysmerge/etc.tgz -p e`
  
 * prepare extracted system install set folder for chroot by creating devices  
 `cd ~/chrbsd/dev; sudo ./MAKEDEV std`  
