@@ -25,7 +25,7 @@ It can be hard or impossible to compile and build custom software on resource co
 `mkdir ~/{chrbsd,imgfiles}; cd ~/chrbsd`
 
 #### Download, verify and extract the install sets  
-* etcXX.tgz is now in usr/share/sysmerge/etc.tgz of the unpacked baseXX.tgz. Same for xetc.tgz. Unpack these files like so:
+* etcXX.tgz is now in usr/share/sysmerge/etc.tgz of the unpacked baseXX.tgz. Same for xetc.tgz. Unpack these files like so:  
 `cd ~/chrbsd; pax -rvzf ~/chrbsd/usr/share/sysmerge/etc.tgz -p e`
 
 * Now set some variables with the download URL and filenames to make life easier  
