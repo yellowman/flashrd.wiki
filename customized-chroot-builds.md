@@ -93,16 +93,16 @@ It can be hard or impossible to compile and build custom software on resource co
 
 #### OpenSMTPD
 * download source tarball, SHA256 checksum, and opensmtpd.pub signify key  
-`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.3.tar.gz`  
-`ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.3.sum.sig`  
+`cd /usr/local/src; ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.3p2.tar.gz`  
+`ftp https://www.opensmtpd.org/archives/opensmtpd-5.7.3p2.sum.sig`  
 `ftp -o /etc/signify/opensmtpd.pub https://www.opensmtpd.org/archives/opensmtpd.pub`  
 * Verify opensmtpd.pub key string matches twitter post https://twitter.com/OpenSMTPD/status/613257722574839808  
-* Verify and extract checksum from opensmtpd-5.7.3.sum.sig file. This will create a new 'opensmtpd-5.7.3.sum' file   
-`signify -V -e -p /etc/signify/opensmtpd.pub -m opensmtpd-5.7.3.sum`  
-* Use that file to verify sha256 checksum of the opensmtpd-5.7.3.tar.gz tarball  
-`sha256 -C opensmtpd-5.7.3.sum opensmtpd-5.7.3.tar.gz`  
+* Verify and extract checksum from opensmtpd-5.7.3p2.sum.sig file. This will create a new 'opensmtpd-5.7.3p2.sum' file   
+`signify -V -e -p /etc/signify/opensmtpd.pub -m opensmtpd-5.7.3p2.sum`  
+* Use that file to verify sha256 checksum of the opensmtpd-5.7.3p2.tar.gz tarball  
+`sha256 -C opensmtpd-5.7.3p2.sum opensmtpd-5.7.3p2.tar.gz`  
 * extract and build  
-`pax -rvzf opensmtpd-5.7.3.tar.gz; cd opensmtpd-5.7.3/smtpd; make; make install`  
+`pax -rvzf opensmtpd-5.7.3.tarp2.gz; cd opensmtpd-5.7.3p2/smtpd; make; make install`  
 
 #### Tor
 * extract and build  
